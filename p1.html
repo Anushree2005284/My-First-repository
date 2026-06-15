@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>calculator</title>
+</head>
+<body>
+
+<input type="number" id="operand1" placeholder="enter number"/>
+<select  id="operator">
+	<option value="+">+</option>
+    <option value="-">-</option>
+   	<option value="*">*</option>
+	<option value="/">/</option>
+</select>
+<input type="number" id="operand2" placeholder="enter number"/>
+<button onclick="calculate()">calculate</button>
+<div id="result"></div>
+
+
+<script>
+	function calculate()
+	{
+		const op1=parseFloat(document.getElementById("operand1").value);
+		const op2=parseFloat(document.getElementById("operand2").value);
+		const operator=document.getElementById("operator").value;
+		let result;
+		if(isNaN(op1)||isNaN(op2))
+		{
+			result="enter valid number";
+			return;
+		}
+		switch(operator)
+		{
+			case "+":result=op1+op2;break;
+			case "-":result=op1-op2;break;
+			case "*":result=op1*op2;break;
+			case "/":if(op2==0)
+						{result="denominator cannot be zero";return;}
+					 result=op1/op2;break;
+			default:result="invalid operator";return;
+		}
+
+		console.log(result);
+	}
+</script>
+</body>
+</html>
